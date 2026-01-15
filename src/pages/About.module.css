@@ -1,0 +1,173 @@
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  background-image: radial-gradient(circle at 80% 20%, #4a0e1c 0%, #0a0a0a 70%);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 20px;
+  font-family: 'Inter', sans-serif;
+}
+
+.aboutContent {
+  width: 90%;
+  max-width: 1100px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* --- Text Side Styling --- */
+.textSide {
+  flex: 1.5;
+}
+
+.sectionHeader {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #ff143c; /* Cherry Red */
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.description {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 20px;
+  max-width: 600px;
+}
+
+.description strong {
+  color: white;
+  font-weight: 600;
+}
+
+.skillsSection {
+  margin-top: 40px;
+}
+
+.skillTitle {
+  font-size: 1.1rem;
+  color: #f1f5f9;
+  margin-bottom: 20px;
+}
+
+.skillList {
+  list-style: none;
+  padding: 0;
+}
+
+.skillList li {
+  margin-bottom: 15px;
+  color: #94a3b8;
+  display: flex;
+  gap: 10px;
+  transition: transform 0.3s ease;
+}
+
+.skillList li:hover {
+  transform: translateX(10px);
+  color: #ff4d6d;
+}
+
+.skillList li span {
+  color: #ff143c;
+  font-weight: bold;
+}
+
+/* --- Image Frame Styling (from refer.jpeg) --- */
+.imageSide {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.frameContainer {
+  position: relative;
+  width: 320px;
+  padding: 15px;
+}
+
+.photoFrame {
+  background: #1a1a1a;
+  border: 1px solid rgba(255, 20, 60, 0.3);
+  padding: 10px;
+  border-radius: 4px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.aboutImg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(20%); /* Matches the stylized look */
+}
+
+/* The "Tape" effect from the image */
+.tapeTop, .tapeBottom {
+  position: absolute;
+  width: 100px;
+  height: 30px;
+  background: rgba(255, 20, 60, 0.4);
+  backdrop-filter: blur(5px);
+  z-index: 3;
+}
+
+.tapeTop {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.tapeBottom {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.frameGlow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 20, 60, 0.15) 0%, transparent 70%);
+  z-index: 1;
+}
+
+/* --- Animations --- */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+.delay1 { animation-delay: 0.2s; }
+.delay2 { animation-delay: 0.4s; }
+.delay3 { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .aboutContent {
+    flex-direction: column-reverse;
+    text-align: center;
+    align-items: center;
+  }
+  .description { margin: 0 auto 20px auto; }
+  .skillList li { justify-content: center; }
+}

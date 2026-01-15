@@ -1,0 +1,160 @@
+/* --- Page Wrapper & Background Architecture --- */
+.pageWrapper {
+  min-height: 100vh;
+  background-color: #0a0a0a;
+  /* Red glow positioned to contrast with the Home page */
+  background-image: radial-gradient(circle at 20% 80%, #4a0e1c 0%, #0a0a0a 70%);
+  padding: 120px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.projects {
+  max-width: 1100px;
+  width: 100%;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #ff143c; /* Signature Crimson */
+  font-weight: 800;
+  margin-bottom: 50px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.title span {
+  color: white;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 50px;
+}
+
+/* --- Card Container & Hover Physics --- */
+.cardContainer {
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: calc(var(--index) * 0.15s);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cardContainer:hover {
+  transform: translateY(-12px) scale(1.02);
+  z-index: 10;
+}
+
+/* --- The Amine "Tape" Detail --- */
+.tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 90px;
+  height: 25px;
+  background: rgba(255, 20, 60, 0.35); /* Semi-transparent red tape */
+  backdrop-filter: blur(5px);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* --- Obsidian Card Background Logic --- */
+:global(.project-card) {
+  background: rgba(15, 15, 15, 0.85) !important; /* Obsidian Black */
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 20, 60, 0.15) !important;
+  border-radius: 12px !important;
+  padding: 24px;
+  transition: all 0.3s ease !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Hover State Glow */
+.cardContainer:hover :global(.project-card) {
+  background: rgba(10, 10, 10, 0.95) !important;
+  border-color: rgba(255, 20, 60, 0.6) !important;
+  box-shadow: 0 0 30px rgba(255, 20, 60, 0.15);
+}
+
+/* --- Internal Content Styling --- */
+:global(.project-card-image) {
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+:global(.project-card-title) {
+  color: white;
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+}
+
+:global(.project-card-description) {
+  color: #94a3b8;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+/* --- Vibrant Crimson Buttons --- */
+:global(.project-card-button), 
+:global(.btn-primary) {
+  background: #ff143c !important; /* Solid Crimson from image */
+  color: white !important;
+  border: none !important;
+  padding: 12px 24px !important;
+  border-radius: 8px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  transition: all 0.3s ease !important;
+  cursor: pointer;
+}
+
+:global(.project-card-button:hover) {
+  background: #ff4d6d !important;
+  box-shadow: 0 0 20px rgba(255, 20, 60, 0.4);
+  transform: translateY(-2px);
+}
+
+/* Status Metadata Badge */
+.statusLabel {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #ff143c;
+  font-size: 0.65rem;
+  font-family: 'Courier New', monospace;
+  padding: 4px 10px;
+  border: 1px solid rgba(255, 20, 60, 0.4);
+  border-radius: 4px;
+  z-index: 6;
+  text-transform: uppercase;
+}
+
+/* --- Entry Animations --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .title { font-size: 2rem; text-align: center; }
+  .grid { gap: 30px; }
+}

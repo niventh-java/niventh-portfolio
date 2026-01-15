@@ -1,0 +1,18 @@
+:root {
+  --background: #f5f6fa;
+  --text: #222;
+  --primary: #1976d2;
+  --secondary: #f50057;
+  --card-bg: #fff;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  --border-radius: 12px;
+}
+
+[data-theme="dark"] {
+  --background: #181a1b;
+  --text: #f5f6fa;
+  --primary: #90caf9;
+  --secondary: #f48fb1;
+  --card-bg: #23272f;
+  --card-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
